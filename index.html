@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inter-Department Competition Leaderboard</title>
+
+    <style>
+        /* ------------------------------
+           1. BASIC PAGE STYLING
+        ------------------------------ */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f3f6fb;
+            color: #1f2937;
+        }
+
+        .page-header {
+            background-color: #172554;
+            color: white;
+            padding: 28px 20px;
+        }
+
+        .header-content,
+        main,
+        .page-footer {
+            width: 100%;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .header-label {
+            margin: 0 0 8px;
+            color: #bfdbfe;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .header-description {
+            margin: 10px 0 0;
+            color: #dbeafe;
+            line-height: 1.5;
+        }
+
+        main {
+            padding: 26px 20px 40px;
+        }
+
+        .section-heading {
+            margin: 0 0 16px;
+            font-size: 20px;
+        }
+
+        .muted-text {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* ------------------------------
+           2. DASHBOARD SUMMARY CARDS
+        ------------------------------ */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .summary-card,
+        .panel {
+            background-color: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .summary-card {
+            padding: 18px;
+        }
+
+        .summary-card p {
+            margin: 0 0 8px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .summary-card h3 {
+            margin: 0;
+            color: #172554;
+            font-size: 27px;
+        }
+
+        .work-area {
+            display: grid;
+            grid-template-columns: 320px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* ------------------------------
+           3. FORM STYLING
+        ------------------------------ */
+        .form-panel h2,
+        .panel-heading h2 {
+            margin: 0;
+            font-size: 19px;
+        }
+
+        .form-intro {
+            margin: 8px 0 18px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background-color: white;
+            color: #1f2937;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 2px solid #bfdbfe;
+            border-color: #2563eb;
+        }
+
+        .button {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 15px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .primary-button {
+            width: 100%;
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .primary-button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .secondary-button {
+            background-color: #e2e8f0;
+            color: #334155;
+        }
+
+        .secondary-button:hover {
+            background-color: #cbd5e1;
+        }
+
+        .small-button {
+            padding: 7px 10px;
+            font-size: 12px;
+        }
+
+        .cancel-button {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .message {
+            display: none;
+            margin: 0 0 14px;
+            padding: 10px;
+            border-radius: 7px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .message.success {
+            display: block;
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .message.error {
+            display: block;
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* ------------------------------
+           4. PROGRESS BAR
+        ------------------------------ */
+        .progress-panel {
+            margin-top: 20px;
+        }
+
+        .progress-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            overflow: hidden;
+            border-radius: 10px;
+            background-color: #e2e8f0;
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            border-radius: 10px;
+            background-color: #16a34a;
+            transition: width 0.3s ease;
+        }
+
+        /* ------------------------------
+           5. TABLES AND FILTERS
+        ------------------------------ */
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th,
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .rank-number {
+            display: inline-flex;
+            width: 27px;
+            height: 27px;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background-color: #dbeafe;
+            color: #1d4ed8;
+            font-weight: bold;
+        }
+
+        .score {
+            color: #172554;
+            font-weight: bold;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .status.completed {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status.in-progress {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 9px;
+            margin-bottom: 14px;
+        }
+
+        .filters input,
+        .filters select {
+            min-width: 0;
+            padding: 9px 10px;
+            font-size: 12px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .edit-button {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .delete-button {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .empty-message {
+            padding: 22px;
+            color: #64748b;
+            text-align: center;
+        }
+
+        .page-footer {
+            padding: 0 20px 25px;
+            color: #64748b;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* ------------------------------
+           6. RESPONSIVE DESIGN
+        ------------------------------ */
+        @media (max-width: 850px) {
+            .work-area {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 520px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            main {
+                padding: 20px 12px 30px;
+            }
+
+            .page-header {
+                padding: 24px 16px;
+            }
+
+            .summary-grid {
+                gap: 10px;
+            }
+
+            .summary-card {
+                padding: 14px;
+            }
+
+            .summary-card h3 {
+                font-size: 23px;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ------------------------------
+         PAGE HEADER
+    ------------------------------ -->
+    <header class="page-header">
+        <div class="header-content">
+            <p class="header-label">College competition portal</p>
+            <h1>Inter-Department Leaderboard</h1>
+            <p class="header-description">
+                Track team scores, competition rounds and results in one place.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Dashboard summary -->
+        <section>
+            <h2 class="section-heading">Competition overview</h2>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <p>Teams</p>
+                    <h3 id="totalTeams">0</h3>
+                </div>
+                <div class="summary-card">
+                    <p>Rounds tracked</p>
+                    <h3 id="totalRounds">0</h3>
+                </div>
+                <div class="summary-card">
+                    <p>Results recorded</p>
+                    <h3 id="totalResults">0</h3>
+                </div>
+                <div class="summary-card">
+                    <p>Completion rate</p>
+                    <h3 id="completionRate">0%</h3>
+                </div>
+            </div>
+        </section>
+
+        <div class="work-area">
+            <!-- LEFT SIDE: ADD / UPDATE FORM -->
+            <aside>
+                <section class="panel form-panel">
+                    <h2 id="formHeading">Add a result</h2>
+                    <p class="muted-text form-intro">
+                        Enter a team's score for one competition round.
+                    </p>
+
+                    <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+
+                    <form id="resultForm">
+                        <div class="form-group">
+                            <label for="teamName">Team name</label>
+                            <input type="text" id="teamName" placeholder="Example: Code Warriors" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="department">Department</label>
+                            <select id="department" required>
+                                <option value="">Select department</option>
+                                <option>Computer Science</option>
+                                <option>Electronics</option>
+                                <option>Mechanical</option>
+                                <option>Civil</option>
+                                <option>Management</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="round">Competition round</label>
+                            <select id="round" required>
+                                <option value="">Select round</option>
+                                <option>Round 1</option>
+                                <option>Round 2</option>
+                                <option>Round 3</option>
+                                <option>Final</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="score">Score (out of 100)</label>
+                            <input type="number" id="score" min="0" max="100" step="1" placeholder="Enter score" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="status">Result status</label>
+                            <select id="status" required>
+                                <option value="Completed">Completed</option>
+                                <option value="In Progress">In Progress</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="button primary-button" id="saveButton">Add result</button>
+                        <button type="button" class="button secondary-button cancel-button" id="cancelEditButton" hidden>Cancel edit</button>
+                    </form>
+                </section>
+
+                <section class="panel progress-panel">
+                    <h2 class="section-heading">Competition progress</h2>
+                    <div class="progress-heading">
+                        <span id="progressText">0 of 0 results completed</span>
+                        <strong id="progressPercent">0%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="muted-text">This bar shows how many recorded results have been marked as completed.</p>
+                </section>
+            </aside>
+
+            <!-- RIGHT SIDE: LEADERBOARD AND RESULT HISTORY -->
+            <div>
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Team rankings</h2>
+                            <p class="muted-text">Teams are ranked by their total points across all rounds.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Team</th>
+                                    <th>Department</th>
+                                    <th>Total score</th>
+                                    <th>Results</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leaderboardBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Result history</h2>
+                            <p class="muted-text">Search, filter, edit or delete recorded results.</p>
+                        </div>
+                        <button type="button" class="button secondary-button small-button" id="clearAllButton">Clear all</button>
+                    </div>
+
+                    <div class="filters">
+                        <input type="search" id="searchInput" placeholder="Search team or round..." aria-label="Search results">
+                        <select id="departmentFilter" aria-label="Filter by department">
+                            <option value="">All departments</option>
+                            <option>Computer Science</option>
+                            <option>Electronics</option>
+                            <option>Mechanical</option>
+                            <option>Civil</option>
+                            <option>Management</option>
+                            <option>Other</option>
+                        </select>
+                        <select id="statusFilter" aria-label="Filter by status">
+                            <option value="">All statuses</option>
+                            <option>Completed</option>
+                            <option>In Progress</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Team</th>
+                                    <th>Department</th>
+                                    <th>Round</th>
+                                    <th>Score</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+
+    <script>
+        /* -----------------------------------------
+           1. GET ELEMENTS FROM THE HTML PAGE
+        ----------------------------------------- */
+        const resultForm = document.getElementById("resultForm");
+        const teamNameInput = document.getElementById("teamName");
+        const departmentInput = document.getElementById("department");
+        const roundInput = document.getElementById("round");
+        const scoreInput = document.getElementById("score");
+        const statusInput = document.getElementById("status");
+
+        const formMessage = document.getElementById("formMessage");
+        const formHeading = document.getElementById("formHeading");
+        const saveButton = document.getElementById("saveButton");
+        const cancelEditButton = document.getElementById("cancelEditButton");
+
+        const leaderboardBody = document.getElementById("leaderboardBody");
+        const historyBody = document.getElementById("historyBody");
+        const searchInput = document.getElementById("searchInput");
+        const departmentFilter = document.getElementById("departmentFilter");
+        const statusFilter = document.getElementById("statusFilter");
+
+        /* -----------------------------------------
+           2. SAMPLE DATA FOR THE FIRST VISIT
+           You can edit or delete these example rows.
+        ----------------------------------------- */
+        const sampleResults = [
+            { id: 1, team: "Code Warriors", department: "Computer Science", round: "Round 1", score: 90, status: "Completed" },
+            { id: 2, team: "Circuit Breakers", department: "Electronics", round: "Round 1", score: 82, status: "Completed" },
+            { id: 3, team: "Mech Mavericks", department: "Mechanical", round: "Round 1", score: 75, status: "Completed" },
+            { id: 4, team: "Code Warriors", department: "Computer Science", round: "Round 2", score: 88, status: "Completed" },
+            { id: 5, team: "Circuit Breakers", department: "Electronics", round: "Round 2", score: 91, status: "Completed" },
+            { id: 6, team: "Mech Mavericks", department: "Mechanical", round: "Round 2", score: 80, status: "In Progress" },
+            { id: 7, team: "Design Crew", department: "Civil", round: "Round 1", score: 86, status: "In Progress" }
+        ];
+
+        /* -----------------------------------------
+           3. LOAD RESULTS FROM LOCAL STORAGE
+           Local storage keeps data in this browser.
+        ----------------------------------------- */
+        const storageKey = "collegeCompetitionResults";
+        let results = JSON.parse(localStorage.getItem(storageKey));
+
+        if (!Array.isArray(results)) {
+            results = sampleResults;
+            saveToStorage();
+        }
+
+        // This variable stores the ID of the row being edited.
+        // It stays null when the user is adding a new result.
+        let editingId = null;
+
+        /* Save the results array in the browser. */
+        function saveToStorage() {
+            localStorage.setItem(storageKey, JSON.stringify(results));
+        }
+
+        /* Make user-entered text safe to display inside HTML. */
+        function escapeHTML(value) {
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        /* Display a success or error message above the form. */
+        function showMessage(message, type) {
+            formMessage.textContent = message;
+            formMessage.className = "message " + type;
+        }
+
+        /* Clear the message. */
+        function clearMessage() {
+            formMessage.textContent = "";
+            formMessage.className = "message";
+        }
+
+        /* -----------------------------------------
+           4. ADD OR UPDATE A RESULT
+        ----------------------------------------- */
+        resultForm.addEventListener("submit", function(event) {
+            // Stop the browser from refreshing the page.
+            event.preventDefault();
+
+            const team = teamNameInput.value.trim();
+            const department = departmentInput.value;
+            const round = roundInput.value;
+            const score = Number(scoreInput.value);
+            const status = statusInput.value;
+
+            // Basic input validation.
+            if (team === "" || department === "" || round === "" || scoreInput.value === "") {
+                showMessage("Please fill in all fields.", "error");
+                return;
+            }
+
+            if (score < 0 || score > 100 || !Number.isInteger(score)) {
+                showMessage("Please enter a whole-number score from 0 to 100.", "error");
+                return;
+            }
+
+            // Avoid adding the same team's result for the same round twice.
+            const duplicateResult = results.some(function(result) {
+                return result.id !== editingId &&
+                    result.team.toLowerCase() === team.toLowerCase() &&
+                    result.department === department &&
+                    result.round === round;
+            });
+
+            if (duplicateResult) {
+                showMessage("This team already has a result for that round. Please edit the existing result.", "error");
+                return;
+            }
+
+            if (editingId === null) {
+                // ADD a new result.
+                const newResult = {
+                    id: Date.now(),
+                    team: team,
+                    department: department,
+                    round: round,
+                    score: score,
+                    status: status
+                };
+
+                results.push(newResult);
+                showMessage("Result added successfully!", "success");
+            } else {
+                // UPDATE the result that is currently being edited.
+                results = results.map(function(result) {
+                    if (result.id === editingId) {
+                        return {
+                            id: editingId,
+                            team: team,
+                            department: department,
+                            round: round,
+                            score: score,
+                            status: status
+                        };
+                    }
+
+                    return result;
+                });
+
+                showMessage("Result updated successfully!", "success");
+            }
+
+            saveToStorage();
+            renderPage();
+            resetForm();
+        });
+
+        /* -----------------------------------------
+           5. EDIT AND DELETE RESULTS
+        ----------------------------------------- */
+        function editResult(id) {
+            const resultToEdit = results.find(function(result) {
+                return result.id === id;
+            });
+
+            if (!resultToEdit) {
+                return;
+            }
+
+            editingId = id;
+            teamNameInput.value = resultToEdit.team;
+            departmentInput.value = resultToEdit.department;
+            roundInput.value = resultToEdit.round;
+            scoreInput.value = resultToEdit.score;
+            statusInput.value = resultToEdit.status;
+
+            formHeading.textContent = "Update a result";
+            saveButton.textContent = "Update result";
+            cancelEditButton.hidden = false;
+            clearMessage();
+
+            // Move the form into view on smaller screens.
+            resultForm.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        function deleteResult(id) {
+            const shouldDelete = confirm("Are you sure you want to delete this result?");
+
+            if (shouldDelete) {
+                results = results.filter(function(result) {
+                    return result.id !== id;
+                });
+
+                saveToStorage();
+                renderPage();
+                resetForm();
+                showMessage("Result deleted.", "success");
+            }
+        }
+
+        /* Return the form to its normal 'Add result' state. */
+        function resetForm() {
+            resultForm.reset();
+            editingId = null;
+            formHeading.textContent = "Add a result";
+            saveButton.textContent = "Add result";
+            cancelEditButton.hidden = true;
+        }
+
+        cancelEditButton.addEventListener("click", function() {
+            resetForm();
+            clearMessage();
+        });
+
+        /* -----------------------------------------
+           6. UPDATE THE DASHBOARD SUMMARY
+        ----------------------------------------- */
+        function renderSummary() {
+            const teamNames = [];
+            const roundNames = [];
+
+            let completedCount = 0;
+
+            results.forEach(function(result) {
+                // Count each team only once.
+                if (!teamNames.includes(result.team + " - " + result.department)) {
+                    teamNames.push(result.team + " - " + result.department);
+                }
+
+                // Count each round only once.
+                if (!roundNames.includes(result.round)) {
+                    roundNames.push(result.round);
+                }
+
+                if (result.status === "Completed") {
+                    completedCount++;
+                }
+            });
+
+            const totalResults = results.length;
+            let percentage = 0;
+
+            if (totalResults > 0) {
+                percentage = Math.round((completedCount / totalResults) * 100);
+            }
+
+            document.getElementById("totalTeams").textContent = teamNames.length;
+            document.getElementById("totalRounds").textContent = roundNames.length;
+            document.getElementById("totalResults").textContent = totalResults;
+            document.getElementById("completionRate").textContent = percentage + "%";
+
+            document.getElementById("progressText").textContent = completedCount + " of " + totalResults + " results completed";
+            document.getElementById("progressPercent").textContent = percentage + "%";
+            document.getElementById("progressFill").style.width = percentage + "%";
+        }
+
+        /* -----------------------------------------
+           7. BUILD THE TEAM LEADERBOARD
+           Total points from all rounds are added.
+        ----------------------------------------- */
+        function renderLeaderboard() {
+            const teamTotals = {};
+
+            results.forEach(function(result) {
+                // Team and department together make a unique team entry.
+                const teamKey = result.team + "|" + result.department;
+
+                if (!teamTotals[teamKey]) {
+                    teamTotals[teamKey] = {
+                        team: result.team,
+                        department: result.department,
+                        totalScore: 0,
+                        resultCount: 0
+                    };
+                }
+
+                teamTotals[teamKey].totalScore += result.score;
+                teamTotals[teamKey].resultCount++;
+            });
+
+            // Convert the object into an array and sort by total score.
+            const rankings = Object.values(teamTotals);
+            rankings.sort(function(a, b) {
+                return b.totalScore - a.totalScore;
+            });
+
+            if (rankings.length === 0) {
+                leaderboardBody.innerHTML = '<tr><td colspan="5" class="empty-message">No teams yet. Add a result to begin.</td></tr>';
+                return;
+            }
+
+            let tableHTML = "";
+            let currentRank = 0;
+            let previousScore = null;
+
+            rankings.forEach(function(team, index) {
+                // Teams with the same total score receive the same rank.
+                if (team.totalScore !== previousScore) {
+                    currentRank = index + 1;
+                }
+                previousScore = team.totalScore;
+
+                tableHTML += `
+                    <tr>
+                        <td><span class="rank-number">${currentRank}</span></td>
+                        <td><strong>${escapeHTML(team.team)}</strong></td>
+                        <td>${escapeHTML(team.department)}</td>
+                        <td class="score">${team.totalScore}</td>
+                        <td>${team.resultCount}</td>
+                    </tr>
+                `;
+            });
+
+            leaderboardBody.innerHTML = tableHTML;
+        }
+
+        /* -----------------------------------------
+           8. SHOW SEARCHABLE RESULT HISTORY
+        ----------------------------------------- */
+        function renderHistory() {
+            const searchText = searchInput.value.toLowerCase().trim();
+            const selectedDepartment = departmentFilter.value;
+            const selectedStatus = statusFilter.value;
+
+            // Keep only results that match the search and selected filters.
+            const filteredResults = results.filter(function(result) {
+                const matchesSearch = result.team.toLowerCase().includes(searchText) ||
+                    result.department.toLowerCase().includes(searchText) ||
+                    result.round.toLowerCase().includes(searchText);
+
+                const matchesDepartment = selectedDepartment === "" || result.department === selectedDepartment;
+                const matchesStatus = selectedStatus === "" || result.status === selectedStatus;
+
+                return matchesSearch && matchesDepartment && matchesStatus;
+            });
+
+            if (filteredResults.length === 0) {
+                historyBody.innerHTML = '<tr><td colspan="6" class="empty-message">No matching results found.</td></tr>';
+                return;
+            }
+
+            // Show the newest entries first.
+            filteredResults.reverse();
+
+            let tableHTML = "";
+
+            filteredResults.forEach(function(result) {
+                const statusClass = result.status === "Completed" ? "completed" : "in-progress";
+
+                tableHTML += `
+                    <tr>
+                        <td><strong>${escapeHTML(result.team)}</strong></td>
+                        <td>${escapeHTML(result.department)}</td>
+                        <td>${escapeHTML(result.round)}</td>
+                        <td class="score">${result.score}</td>
+                        <td><span class="status ${statusClass}">${escapeHTML(result.status)}</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="button small-button edit-button" data-id="${result.id}">Edit</button>
+                                <button class="button small-button delete-button" data-id="${result.id}">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            historyBody.innerHTML = tableHTML;
+
+            // Add click actions to the Edit and Delete buttons.
+            document.querySelectorAll(".edit-button").forEach(function(button) {
+                button.addEventListener("click", function() {
+                    editResult(Number(button.dataset.id));
+                });
+            });
+
+            document.querySelectorAll(".delete-button").forEach(function(button) {
+                button.addEventListener("click", function() {
+                    deleteResult(Number(button.dataset.id));
+                });
+            });
+        }
+
+        /* Run all display functions after data changes. */
+        function renderPage() {
+            renderSummary();
+            renderLeaderboard();
+            renderHistory();
+        }
+
+        /* Update the history table when the user searches or filters. */
+        searchInput.addEventListener("input", renderHistory);
+        departmentFilter.addEventListener("change", renderHistory);
+        statusFilter.addEventListener("change", renderHistory);
+
+        /* Delete all saved results after user confirmation. */
+        document.getElementById("clearAllButton").addEventListener("click", function() {
+            if (results.length === 0) {
+                showMessage("There are no results to clear.", "error");
+                return;
+            }
+
+            const shouldClear = confirm("Delete all competition results? This cannot be undone.");
+
+            if (shouldClear) {
+                results = [];
+                saveToStorage();
+                renderPage();
+                resetForm();
+                showMessage("All results have been cleared.", "success");
+            }
+        });
+
+        /* -----------------------------------------
+           9. FIRST PAGE LOAD
+        ----------------------------------------- */
+        renderPage();
+    </script>
+</body>
+</html>
