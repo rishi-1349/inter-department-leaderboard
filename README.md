@@ -41,6 +41,10 @@ This project was developed as a beginner-level web development project to practi
 
 To develop a simple web-based solution that organizes inter-department competition results, simplifies record management, and provides a clear view of team rankings and performance.
 
+## 🤝 Collaborators
+
+- **Rishav Kumar** — Collaborator
+
 ## 👨‍💻 Developer
 
 **Rishi Kumar**
