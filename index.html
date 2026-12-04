@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <style>body{
+    background-color: gray;
+margin: 0;
+}
+#heading{
+    text-align: center;
+    background-color: blue;
+    
+    height: 155px;
+}
+#heading h1{
+    margin-top: 0;
+}
+.title{
+    color: aliceblue;
+}
+#body{
+    background-color: black;
+    border-radius: 25px;
+    height: 150px
+    ;
+    padding-left: 15px;
+    color: aliceblue;
+    margin-left: 8px;
+    margin-right: 8px;
+}
+
+#main{
+    background-color: black;
+    color: aliceblue;
+    border-radius: 15px;
+    padding-left: 10px;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+#name{
+    
+    padding-right: 250px;
+}
+#department{
+    padding-right: 250px;
+}
+#round{
+    padding-right: 315px;
+}
+#score{
+    padding-right: 250px;
+}
+#status{
+    padding-right: 315px;
+}
+#result{
+    margin-left: 175px;
+    
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+th{
+    border-bottom: 2px solid blue;
+}
+td{
+    border-bottom: 2px solid blue;
+}
+#Leaderboard{
+    background-color: black;
+    color: aliceblue;
+    border-radius: 15px;
+    padding-left: 5px;
+}
+ .last:hover{
+    background-color: grey;
+    cursor: pointer;
+}</style>
+    <div id="heading">
+        <h1 class="title"><b>Inter-Deparment Competition Leaderboard</b></h1>
+        <h3 class="title">Track team score and competiton result</h3>
+    </div>
+</head>
+<body>
+    <div id="body">
+        
+<h1>Dashboard</h1>
+<h3>Total Results</h3>
+<h2>3</h2>
+    </div>
+    <div id="main">
+        <h1><b>Add Competition Result</b></h1>
+        <h3>Team Name</h3>
+        <input type="text" id="name" placeholder="Name">
+        <h3>Department</h3>
+        <input type="text" id="department" placeholder="Enter Department">
+        <h3>Round</h3>
+        <select id="round" >
+            <option>Select Round</option>
+            <option> Round 1</option>
+            <option> Round 2</option>
+            <option> Round 3</option>
+            <option> Final Round</option>
+        </select>
+        <h3>Score</h3>
+        <input type="number" id="score" placeholder="Enter score">
+        <h3>Status</h3>
+        <select id="status">
+            <option>Select Option</option>
+            <option>Completed</option>
+            <option>In Progress</option>
+        </select>
+        <br>
+        <br>
+        <button  id="result">Add Result</button>
+        <br>
+        <br>
+        <br>
+
+    </div>
+    <div id="Leaderboard">
+        <h1>Leaderboard and result history</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Team</th>
+                    <th>Department</th>
+                    <th>Round</th>
+                    <th>Score</th>
+                    <th>Status</th>
+
+            </tr>
+            <tr class="last">
+                <td>1</td>
+                <td>Code Warriors</td>
+                <td>Computer Science</td>
+                <td>Final Round</td>
+                <td>95</td>
+                <td>Completed</td>
+            
+            </tr>
+            <tr class="last">
+                <td>2</td>
+                <td>Tech Titans</td>
+                <td>Electrionics</td>
+                <td>Round 2 </td>
+                <td>88</td>
+                <td>Completed</td>
+            
+            </tr>
+            <tr class="last">
+                <td>3</td>
+                <td>Bug Busters</td>
+                <td>Mechanical</td>
+                <td>Round 1</td>
+                <td>76</td>
+                <td>Still in progress</td>
+
+
+            </tr>
+
+        </thead>
+        </table>
+        <br>
+
+    </div>
+    <script>
+        document.getElementById("result").addEventListener("click", function() {
+
+    let name = document.getElementById("name").value;
+    let dept = document.getElementById("department").value;
+    let round = document.getElementById("round").value;
+    let score = document.getElementById("score").value;
+    let status = document.getElementById("status").value;
+
+    if (name == "" || dept == "" || score == "") {
+        alert("Fill all details");
+        return;
+    }
+
+    let table = document.querySelector("table");
+
+    let row = table.insertRow();
+
+    row.innerHTML = `
+    <td>-</td>
+    <td>${name}</td>
+    <td>${dept}</td>
+    <td>${round}</td>
+    <td>${score}</td>
+    <td>${status}</td>`;
+
+    document.querySelector("#body h2").innerText =
+        table.rows.length - 1;
+
+});
+
+    </script>
+    
+</body>
+</html>
